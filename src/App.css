@@ -1,57 +1,94 @@
+/*
+	Изменения внесены по сравнению с исходной версией:
+	1. Удалено псевдо-SCSS вложение (было записано вида .news-search { .news-search input { ... } }) —
+		 браузер прекращал парсинг после первой ошибки, поэтому почти все стили не применялись.
+	2. Каждое правило развернуто в отдельный плоский селектор стандартного CSS.
+	3. Сохранена исходная логика оформления: отступы, цвета, ховеры.
+	4. Добавлены комментарии к блокам для облегчения чтения студентом.
+*/
+
+/* Корневой контейнер приложения */
 .app {
-font-family: Arial, sans-serif;
-max-width: 800px;
-margin: 0 auto;
-text-align: center;
+	font-family: Arial, sans-serif;
+	max-width: 800px;
+	margin: 0 auto;
+	text-align: center;
 }
 
+/* Контейнер формы поиска */
 .news-search {
-margin: 20px 0;
-.news-search input {
-width: 300px;
-padding: 10px;
-font-size: 16px;
-margin-right: 10px;
-}
-.news-search button {
-padding: 10px 20px;
-font-size: 16px;
-background-color: #007eb6;
-color: white;
-border: none;
-cursor: pointer;
-}
-.news-search button:hover {
-background-color: #005f8c;
-}
-.news-list {
-margin-top: 20px;
-}
-.news-item {
-border-bottom: 1px solid #ccc;
-padding: 10px 0;
-}
-.news-item h3 {
-margin: 0;
-}
-.news-item a {
-color: #007eb6;
-text-decoration: none;
-}
+	margin: 20px 0;
 }
 
-.news-item a:hover {
-text-decoration: underline;
-.pagination {
-margin-top: 20px;
-.pagination button {
-margin: 0 5px;
-padding: 10px 20px;
-background-color: #007eb6;
-color: white;
-border: none;
-cursor: pointer;
+/* Поле ввода запроса */
+.news-search input {
+	width: 300px;
+	padding: 10px;
+	font-size: 16px;
+	margin-right: 10px;
 }
+
+/* Кнопка запуска поиска */
+.news-search button {
+	padding: 10px 20px;
+	font-size: 16px;
+	background-color: #007eb6;
+	color: #fff;
+	border: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+/* Состояние наведения на кнопку поиска */
+.news-search button:hover {
+	background-color: #005f8c;
+}
+
+/* Секция списка новостей */
+.news-list {
+	margin-top: 20px;
+}
+
+/* Отдельный элемент списка */
+.news-item {
+	border-bottom: 1px solid #ccc;
+	padding: 10px 0;
+}
+
+/* Заголовок статьи */
+.news-item h3 {
+	margin: 0;
+}
+
+/* Ссылка на статью */
+.news-item a {
+	color: #007eb6;
+	text-decoration: none;
+	transition: text-decoration 0.15s ease;
+}
+
+/* Ховер по ссылке */
+.news-item a:hover {
+	text-decoration: underline;
+}
+
+/* Контейнер пагинации */
+.pagination {
+	margin-top: 20px;
+}
+
+/* Кнопки пагинации */
+.pagination button {
+	margin: 0 5px;
+	padding: 10px 20px;
+	background-color: #007eb6;
+	color: #fff;
+	border: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+/* Ховер по кнопкам пагинации */
 .pagination button:hover {
-background-color: #005f8c;
-} } }
+	background-color: #005f8c;
+}
